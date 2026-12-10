@@ -40,6 +40,8 @@ You most likely have a typo in `config.js`. Open the file's **History** on GitHu
 | I want to… | In `config.js`, change… |
 |---|---|
 | Fill in the workshop day | `dateText`, plus the last item in `dates.items` |
+| Update the workshop paper PDF | Upload the new PDF to the `papers/` folder named exactly `workshop-proposal.pdf` (it replaces the old one) |
+| Add the paper's DOI | `paper.doi: "10.1145/…"`. The paper box then shows the DOI link and an "ACM Digital Library" button. |
 | Add the submission form link | `call.submitUrl: "https://…"` |
 | Set the contact email | `contact.email` |
 | Extend a deadline | Put the old date in `was` and the new one in `date`: `{ label: "Submissions due", date: "2027-01-22", was: "2027-01-15" }`. The old date shows struck through. |
@@ -98,6 +100,7 @@ config.js         ALL workshop content  ← edit this
 assets/style.css  design: colours, fonts, spacing
 assets/main.js    turns config.js into the page (no need to edit)
 assets/img/organizers/  organizer photos (placeholders until replaced)
+papers/           workshop paper PDF (and accepted papers later)
 .nojekyll         tells GitHub Pages to serve the files as they are
 ```
 

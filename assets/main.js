@@ -29,7 +29,8 @@
 
   $("#ctas").innerHTML = [
     W.primaryButton && `<a class="btn main" href="${esc(W.primaryButton.href)}">${W.primaryButton.label}</a>`,
-    W.secondaryButton && `<a class="btn ghost" href="${esc(W.secondaryButton.href)}">${W.secondaryButton.label}</a>`
+    W.secondaryButton && `<a class="btn ghost" href="${esc(W.secondaryButton.href)}">${W.secondaryButton.label}</a>`,
+    W.paper && W.paper.file && `<a class="btn ghost" href="${esc(W.paper.file)}" download>↓ ${W.paper.label || "Workshop paper (PDF)"}</a>`
   ].filter(Boolean).join("");
 
   if (W.heroImage) { const f = $("#hero-art"); f.innerHTML = `<img src="${esc(W.heroImage)}" alt="">`; f.hidden = false; }
@@ -42,11 +43,25 @@
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const fmt = (d) => d.toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric" });
 
+  /* workshop paper box (About section) */
+  const paperBox = () => {
+    const P = W.paper;
+    if (!P || (!P.file && !P.doi)) return "";
+    const doi = String(P.doi || "").trim();
+    return `<div class="paper">
+      <div><h3>Read the workshop paper</h3>${P.citation ? `<p class="cite">${P.citation}${doi ? ` <a href="https://doi.org/${esc(doi)}">https://doi.org/${esc(doi)}</a>` : ""}</p>` : ""}</div>
+      <div class="paper-btns">
+        ${P.file ? `<a class="btn main" href="${esc(P.file)}" download>Download PDF</a>` : ""}
+        ${doi ? `<a class="btn line" href="https://doi.org/${esc(doi)}">ACM Digital Library</a>` : ""}
+      </div></div>`;
+  };
+
   /* one renderer per section */
   const R = {
     about: (c) => `
       <h2>${c.heading || S.about}</h2>
       ${list(c.paragraphs).map((p, i) => `<p${i ? "" : ' class="lead"'}>${p}</p>`).join("")}
+      ${paperBox()}
       ${list(c.goals).length ? `${c.goalsHeading ? `<h3 class="sub">${c.goalsHeading}</h3>` : ""}<ul class="goals">${c.goals.map((g) => `<li>${g}</li>`).join("")}</ul>` : ""}`,
 
     topics: (c) => list(c.items).length && `

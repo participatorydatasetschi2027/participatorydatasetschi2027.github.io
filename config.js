@@ -27,6 +27,19 @@ window.WORKSHOP = {
   dateText: "[Workshop day TBA], May 10–14, 2027",
   location: "Pittsburgh, PA, USA",
   heroImage: "",                                // optional: "assets/img/hero.jpg" shows a banner image under the title
+  /* ---------- Workshop paper (proposal) ----------
+     Shown as a button at the top and a box in the About section.
+     To update the PDF: upload a new file to papers/ with the same name.
+     Once you have a DOI, fill in `doi` (e.g. "10.1145/xxxxxxx.xxxxxxx"):
+     the box then also links to the ACM Digital Library version.
+     Set `file` to "" to hide the download. */
+  paper: {
+    file: "papers/workshop-proposal.pdf",
+    label: "Workshop paper (PDF)",
+    doi: "",
+    citation: "Adriana Alvarado Garcia, Hanlin Li, Silvia Cazacu, Samantha Dalal, Siobhan Mackenzie Hall, Riya Sinha, and Michael Muller. 2027. Towards Participatory Dataset Development. In <em>Extended Abstracts of the 2027 CHI Conference on Human Factors in Computing Systems (CHI EA ’27)</em>, May 10–14, 2027, Pittsburgh, PA, USA. ACM."
+  },
+
   primaryButton: { label: "Call for participation", href: "#call" },
   secondaryButton: { label: "Important dates", href: "#dates" },
 

@@ -82,6 +82,14 @@ Download the repository (**Code → Download ZIP**), unzip it, and open `index.h
 
 ---
 
+## If a change doesn't show up
+
+Browsers keep copies of the site's files for about 10 minutes. Do a hard refresh (Ctrl+Shift+R / Cmd+Shift+R), or open the site in a private window.
+
+If you edit `assets/style.css` or `assets/main.js`, also bump the number after `?v=` for that file in `index.html` (e.g. `?v=3` → `?v=4`). That forces every visitor's browser to load the new version.
+
+---
+
 ## Files
 
 ```

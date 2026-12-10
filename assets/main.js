@@ -171,7 +171,14 @@
       for (const e of entries) if (e.isIntersecting) {
         links.forEach((a) => a.classList.remove("on"));
         const on = links.get(e.target.id);
-        if (on) { on.classList.add("on"); on.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+        if (on) {
+          on.classList.add("on");
+          /* keep the active item visible in a sideways-scrolling menu, without touching the page scroll */
+          if (nav.scrollWidth > nav.clientWidth) {
+            const l = on.offsetLeft - nav.offsetLeft, r = l + on.offsetWidth;
+            if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = l - 16;
+          }
+        }
       }
     }, { rootMargin: "-45% 0px -50% 0px" });
     main.querySelectorAll("section").forEach((s) => spy.observe(s));

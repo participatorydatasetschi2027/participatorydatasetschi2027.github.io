@@ -26,7 +26,7 @@ window.WORKSHOP = {
   conferenceUrl: "https://chi2027.acm.org/",
   dateText: "[Workshop day TBA], May 10–14, 2027",
   location: "Pittsburgh, PA, USA",
-  heroImage: "",                                // optional: "assets/img/hero.jpg" replaces the drawn illustration
+  heroImage: "",                                // optional: "assets/img/hero.jpg" shows a banner image under the title
   primaryButton: { label: "Call for participation", href: "#call" },
   secondaryButton: { label: "Important dates", href: "#dates" },
 

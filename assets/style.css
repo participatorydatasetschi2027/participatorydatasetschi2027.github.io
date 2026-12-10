@@ -1,10 +1,9 @@
 /*
 VOICE   quiet, academic, welcoming; reads like a well-set proceedings page
-IDEA    a dataset as a grid of cells, each filled in by a person
-PICTURE line-drawn people feeding cells of a dataset grid, in indigo tints
+IDEA    a calm, centered title page, like the cover of a proceedings volume
 COLOUR  white ground, pale lavender-grey bands, indigo ink, one soft violet
 TYPE    Source Serif 4 headings, Inter body
-LAYOUT  thin white bar, light hero, single-column sections with cards below
+LAYOUT  thin white bar, centered hero, single-column sections with cards below
 */
 :root {
   color-scheme: light;   /* light only. Change to "light dark" to follow the visitor's device setting */
@@ -63,10 +62,12 @@ p { margin: 0 0 14px; max-width: 70ch }
 
 /* ---------- hero ---------- */
 .hero { background: var(--alt); padding: clamp(36px, 6vw, 80px) max(5vw, 16px); border-bottom: 1px solid var(--line) }
-.hero-in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center }
+.hero-in { max-width: 860px; margin: 0 auto; text-align: center; display: grid; gap: 32px }
+.hero p { margin-left: auto; margin-right: auto }
+.facts, .ctas { justify-content: center }
 .conf { font-weight: 500; font-size: 15px; margin-bottom: 14px; color: var(--mute) }
 .conf a { color: var(--mute) }
-.hero h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.08; margin-bottom: 18px; color: var(--head) }
+.hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin-bottom: 18px; color: var(--head) }
 .tagline { font-size: clamp(17px, 1.5vw, 19px); color: var(--mute); margin-bottom: 26px }
 .facts { list-style: none; margin: 0 0 30px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 36px }
 .facts .k { display: block; font-size: 13.5px; color: var(--mute) }
@@ -79,29 +80,8 @@ p { margin: 0 0 14px; max-width: 70ch }
 .btn.ghost:hover, .btn.line:hover { background: var(--tint) }
 span.btn[aria-disabled] { opacity: .55 }
 
-.hero-art { margin: 0; width: 100% }
-.hero-art svg, .hero-art img { width: 100%; height: auto; display: block }
-.hero-art img { border-radius: 16px }
-.sheet { fill: var(--card); stroke: var(--line); stroke-width: 1.5 }
-.c0 { fill: none; stroke: var(--line); stroke-width: 1.5 }
-.c1 { fill: var(--tint) }
-.c2 { fill: color-mix(in srgb, var(--p) 22%, var(--card)) }
-.c3 { fill: color-mix(in srgb, var(--a) 45%, var(--card)) }
-.ct { fill: color-mix(in srgb, var(--p) 55%, var(--card)) }
-.ct.hl { fill: var(--a) }
-.ln { fill: none; stroke: color-mix(in srgb, var(--p) 35%, transparent); stroke-width: 1.5; stroke-dasharray: 3 5; stroke-linecap: round }
-.ln.hl { stroke: var(--a); stroke-dasharray: none; animation: flow 3s ease-in-out infinite alternate }
-.pb { fill: var(--card); stroke: color-mix(in srgb, var(--p) 40%, transparent); stroke-width: 1.5 }
-.hl .pb { stroke: var(--a); stroke-width: 2 }
-.ph-h { fill: color-mix(in srgb, var(--p) 55%, var(--card)) }
-.ph-s { fill: none; stroke: color-mix(in srgb, var(--p) 55%, var(--card)); stroke-width: 2.5; stroke-linecap: round }
-@keyframes flow { from { opacity: .45 } to { opacity: 1 } }
-
-@media (max-width: 760px) {
-  .hero-in { grid-template-columns: 1fr }
-  .hero-art { max-width: 420px }
-}
-
+.hero-art { margin: 0 auto; width: 100% }
+.hero-art img { width: 100%; height: auto; display: block; border-radius: 16px }
 /* ---------- sections ---------- */
 .band { padding: clamp(44px, 6vw, 80px) max(5vw, 16px) }
 .band:nth-of-type(even) { background: var(--alt) }
@@ -188,10 +168,3 @@ span.btn[aria-disabled] { opacity: .55 }
 .faq summary::after { content: "+"; position: absolute; right: 6px; top: 12px; font: 400 22px Inter, sans-serif; color: var(--a) }
 .faq details[open] summary::after { content: "–" }
 .faq details > div { padding: 0 0 18px; color: var(--mute); max-width: 70ch }
-
-/* small dataset-cell mark above each section heading, echoing the hero */
-.band h2::before { content: ""; display: block; width: 46px; height: 12px; margin-bottom: 14px; border-radius: 3px;
-  background: linear-gradient(90deg, var(--a) 0 12px, transparent 12px 17px, color-mix(in srgb, var(--p) 45%, var(--card)) 17px 29px, transparent 29px 34px, var(--tint) 34px 46px) }
-/* the highlighted cell in the hero fills in once on load */
-.ct.hl { animation: fill 1.6s .4s ease-out both }
-@keyframes fill { from { fill: var(--card) } }

@@ -32,7 +32,7 @@
     W.secondaryButton && `<a class="btn ghost" href="${esc(W.secondaryButton.href)}">${W.secondaryButton.label}</a>`
   ].filter(Boolean).join("");
 
-  if (W.heroImage) $("#hero-art").innerHTML = `<img src="${esc(W.heroImage)}" alt="">`;
+  if (W.heroImage) { const f = $("#hero-art"); f.innerHTML = `<img src="${esc(W.heroImage)}" alt="">`; f.hidden = false; }
 
   /* date helpers: "2027-02-12" is formatted; anything else is shown as written */
   const parseDay = (s) => {

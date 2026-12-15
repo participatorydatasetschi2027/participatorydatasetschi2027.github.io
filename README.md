@@ -56,7 +56,10 @@ You most likely have a typo in `config.js`. Open the file's **History** on GitHu
 | Hide a section | Set its line in `sections` to `false`, e.g. `faq: false,` (or empty its list) |
 | Rename a menu item | Change its label in `sections` |
 | Reorder sections | Reorder the lines in `sections` |
-| Change the colours | `theme.primary`, `theme.accent`, `theme.soft` (any CSS colour, e.g. `"#3b3f8c"`) |
+| Change the colours | `theme.primary` (purple: headings, menu bar), `theme.accent` (gold: buttons, highlights), `theme.soft` (side-panel background) |
+| Change the banner photo | Upload a wide photo (2000px+) to `assets/img/`, set `heroImage: "assets/img/your-photo.jpg"`, and update `heroCredit`. The current image is CC BY 4.0 from Better Images of AI, so keep its credit line while you use it. |
+| Add a picture to an example dataset | Upload it to `assets/img/datasets/`, then set `image: "assets/img/datasets/name.jpg"` and `credit: "…"` on that dataset. Only use images you have permission to use. |
+| Add a link to an example dataset | Add `{ label: "…", url: "https://…" }` to that dataset's `links` |
 | Remove the yellow highlights | Set `highlightPlaceholders: false` once nothing in `[square brackets]` is left |
 
 **Dates:** write them as `"2027-02-25"` (year-month-day). The site formats them as "Thu, February 25, 2027" and greys them out once they've passed. Any other text, like `"[TBA]"`, is shown exactly as written.
@@ -99,6 +102,7 @@ index.html        page skeleton (rarely needs editing)
 config.js         ALL workshop content  ← edit this
 assets/style.css  design: colours, fonts, spacing
 assets/main.js    turns config.js into the page (no need to edit)
+assets/img/banner-digital-nomads.jpg  banner image (Yutong Liu & Digit / Better Images of AI, CC BY 4.0)
 assets/img/organizers/  organizer photos (placeholders until replaced)
 papers/           workshop paper PDF (and accepted papers later)
 .nojekyll         tells GitHub Pages to serve the files as they are

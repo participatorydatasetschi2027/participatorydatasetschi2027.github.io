@@ -4,49 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CHI 2027 Workshop</title>
-<meta name="claude:search" content="A one-page website template for an academic workshop at a human-computer interaction conference. Visitors read the overview, themes, call for papers, important dates, schedule, organizers and contact details. Quiet indigo and lavender design with a centered title banner; content comes from one config file.">
+<meta name="claude:search" content="Website for an academic workshop at the CHI 2027 human-computer interaction conference in Pittsburgh. Visitors read the overview, open questions, example datasets, call for participation, dates, schedule, organizers and FAQ. Classic layout with a Pittsburgh skyline photo banner, a sticky dark menu bar and a side panel of key dates.">
 <meta name="description" content="A workshop at ACM CHI 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar" id="top">
+<header class="banner" id="top">
+  <div class="banner-in">
+    <p class="conf"><a data-f="conference" data-href="conferenceUrl"></a> workshop</p>
+    <h1 data-f="title"></h1>
+    <p class="tagline" data-f="tagline"></p>
+    <p class="when"><span data-f="dateText"></span> &nbsp;·&nbsp; <span data-f="location"></span></p>
+    <div class="ctas" id="ctas"></div>
+  </div>
+  <p class="credit" id="credit"></p>
+</header>
+
+<div class="bar">
   <div class="bar-in">
     <a class="brand" href="#top" data-f="shortName"></a>
     <nav id="nav" aria-label="Sections"></nav>
   </div>
-</header>
+</div>
 
-<section class="hero">
-  <div class="hero-in">
-    <div class="hero-text">
-      <p class="conf"><a data-f="conference" data-href="conferenceUrl"></a></p>
-      <h1 data-f="title"></h1>
-      <p class="tagline" data-f="tagline"></p>
-      <ul class="facts">
-        <li><span class="k">Date</span><strong data-f="dateText"></strong></li>
-        <li><span class="k">Where</span><strong data-f="location"></strong></li>
-      </ul>
-      <div class="ctas" id="ctas"></div>
-    </div>
-    <figure class="hero-art" id="hero-art" hidden></figure>
-  </div>
-</section>
-
-<main id="main"></main>
+<div class="layout">
+  <main id="main"></main>
+  <aside id="side" aria-label="Key information"></aside>
+</div>
 
 <footer class="foot">
-  <div class="wrap">
+  <div class="foot-in">
     <p data-f="footer"></p>
     <p><a href="#top">Back to top</a></p>
   </div>
 </footer>
 
 <script src="config.js"></script>
-<script src="assets/main.js?v=5"></script>
+<script src="assets/main.js?v=10"></script>
 </body>
 </html>

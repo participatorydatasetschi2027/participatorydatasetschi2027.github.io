@@ -21,12 +21,16 @@ window.WORKSHOP = {
   /* ---------- Basics ---------- */
   shortName: "Participatory Datasets",          // shown in the nav bar
   title: "Towards Participatory Dataset Development",
-  tagline: "A CHI 2027 workshop on community-led dataset production across the AI lifecycle: who decides what data is collected, how it is curated, and who governs it after.",
+  tagline: "Who decides what goes into a dataset? Who gets asked, credited or paid, and who has a say once the data is out in the world? Join us at CHI 2027 to work out what it takes to build datasets <em>with</em> communities, not just <em>from</em> them.",
   conference: "ACM CHI 2027",
   conferenceUrl: "https://chi2027.acm.org/",
   dateText: "[Workshop day TBA], May 10–14, 2027",
   location: "Pittsburgh, PA, USA",
-  heroImage: "",                                // optional: "assets/img/hero.jpg" shows a banner image under the title
+  /* Banner photo behind the title. Swap in any wide photo (at least
+     2000px wide) by uploading it to assets/img/ and changing the path.
+     Keep the credit line if the photo's license asks for attribution. */
+  heroImage: "assets/img/banner-digital-nomads.jpg",
+  heroCredit: "Image: Yutong Liu &amp; Digit / <a href=\"https://betterimagesofai.org\">Better Images of AI</a> / Digital Nomads Across Time / <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>",
   /* ---------- Workshop paper (proposal) ----------
      Shown as a button at the top and a box in the About section.
      To update the PDF: upload a new file to papers/ with the same name.
@@ -45,9 +49,9 @@ window.WORKSHOP = {
 
   /* ---------- Colours (any CSS colour) ---------- */
   theme: {
-    primary: "#3b3f8c",   // indigo: headings, buttons, links
-    accent:  "#7c6fd6",   // soft violet: small highlights
-    soft:    "#f3f3fa"    // pale lavender-grey behind alternate sections
+    primary: "#2b2563",   // deep purple: headings, links, menu bar
+    accent:  "#ffc72c",   // Pittsburgh gold: buttons and highlights
+    soft:    "#f6f4ee"    // warm off-white behind the side panel and boxes
   },
 
   /* ---------- Which sections appear, and their menu labels ---------- */
@@ -96,14 +100,23 @@ window.WORKSHOP = {
     ]
   },
 
-  /* ---------- Example datasets (cards; leave the list empty to hide) ---------- */
+  /* ---------- Example datasets (leave the list empty to hide) ----------
+     url: makes the name a link. links: extra links shown under the text.
+     image: preview picture (here, screenshots of each project's page) in
+     assets/img/datasets/. credit: small caption under the text. */
   examples: {
     heading: "Datasets we will start from",
     intro: "To ground discussion, we will introduce datasets built by grassroots communities or with significant participation from contributors. Attendees are welcome to bring others.",
     items: [
-      { title: "Mozilla Common Voice", text: "A series of speech datasets built by volunteers and language communities to support multilingual language technologies.", url: "https://commonvoice.mozilla.org/" },
-      { title: "World Wide Dishes", text: "Text and images of culinary dishes contributed by volunteers across the globe, with participatory mediators shaping the contribution process.", url: "" },
-      { title: "StammerTalk", text: "A stuttered speech dataset developed by a grassroots online community of Chinese-speaking people who stutter.", url: "" }
+      { title: "Mozilla Common Voice", text: "A series of speech datasets built by volunteers and language communities to support multilingual language technologies.", url: "https://commonvoice.mozilla.org/",
+        links: [{ label: "Project website", url: "https://commonvoice.mozilla.org/" }],
+        image: "assets/img/datasets/common-voice.jpg", credit: "Screenshot of commonvoice.mozilla.org" },
+      { title: "World Wide Dishes", text: "Text and images of culinary dishes contributed by volunteers across the globe, with participatory mediators shaping the contribution process.", url: "https://huggingface.co/datasets/WorldWideDishes/worldwidedishes-v1",
+        links: [{ label: "Dataset on Hugging Face", url: "https://huggingface.co/datasets/WorldWideDishes/worldwidedishes-v1" }, { label: "Dataset paper", url: "https://arxiv.org/abs/2406.09496" }, { label: "Data work paper", url: "https://arxiv.org/abs/2502.05961" }],
+        image: "assets/img/datasets/world-wide-dishes.jpg", credit: "Screenshot of the dataset page on Hugging Face" },
+      { title: "StammerTalk", text: "A stuttered speech dataset developed by a grassroots online community of Chinese-speaking people who stutter.", url: "https://arxiv.org/abs/2406.07256",
+        links: [{ label: "CHI 2024 paper", url: "https://shaomei.github.io/pdfs/CHI24-stuttered-speech-dataset.pdf" }, { label: "AS-70 dataset paper", url: "https://arxiv.org/abs/2406.07256" }],
+        image: "assets/img/datasets/stammertalk.jpg", credit: "First page of the AS-70 paper, co-authored with StammerTalk" }
     ]
   },
 

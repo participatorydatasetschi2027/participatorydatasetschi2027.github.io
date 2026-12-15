@@ -1,7 +1,7 @@
 /* Renders the page from config.js. You should not need to edit this file. */
 {
   if (!window.WORKSHOP) {
-    document.getElementById("main").innerHTML = '<section class="band"><div class="wrap"><h2>Something in config.js needs fixing</h2><p>The page could not read <code>config.js</code>, usually because of a missing comma, quote or bracket in the last edit. Press F12 and open the Console to see the line number, or see “If the page goes blank” in README.md.</p></div></section>';
+    document.getElementById("main").innerHTML = '<section><h2>Something in config.js needs fixing</h2><p>The page could not read <code>config.js</code>, usually because of a missing comma, quote or bracket in the last edit. Press F12 and open the Console to see the line number, or see “If the page goes blank” in README.md.</p></section>';
   }
   const W = window.WORKSHOP || {};
   const S = W.sections || {};
@@ -15,6 +15,7 @@
   if (t.primary) root.setProperty("--p", t.primary);
   if (t.accent) root.setProperty("--a", t.accent);
   if (t.soft) root.setProperty("--soft", t.soft);
+  if (t.hero) root.setProperty("--hero", t.hero);
 
   /* simple fields in the header, hero and footer */
   document.querySelectorAll("[data-f]").forEach((el) => {
@@ -33,7 +34,12 @@
     W.paper && W.paper.file && `<a class="btn ghost" href="${esc(W.paper.file)}" download>↓ ${W.paper.label || "Workshop paper (PDF)"}</a>`
   ].filter(Boolean).join("");
 
-  if (W.heroImage) { const f = $("#hero-art"); f.innerHTML = `<img src="${esc(W.heroImage)}" alt="">`; f.hidden = false; }
+  /* banner photo and its credit */
+  if (W.heroImage) {
+    $(".banner").style.backgroundImage = `linear-gradient(180deg, rgb(20 16 45 / .55), rgb(20 16 45 / .78)), url("${String(W.heroImage).replace(/"/g, "")}")`;
+    $(".banner").classList.add("has-photo");
+  }
+  if (W.heroCredit) $("#credit").innerHTML = W.heroCredit;
 
   /* date helpers: "2027-02-12" is formatted; anything else is shown as written */
   const parseDay = (s) => {
@@ -67,17 +73,22 @@
     topics: (c) => list(c.items).length && `
       <h2>${c.heading || S.topics}</h2>
       ${c.intro ? `<p class="lead">${c.intro}</p>` : ""}
-      <div class="grid">${c.items.map((x) => `<article class="card"><h3>${x.title}</h3><p>${x.text || ""}</p></article>`).join("")}</div>`,
+      <dl class="themes">${c.items.map((x) => `<div><dt>${x.title}</dt><dd>${x.text || ""}</dd></div>`).join("")}</dl>`,
 
     examples: (c, id = "examples") => list(c.items).length && `
       <h2>${c.heading || S[id]}</h2>
       ${c.intro ? `<p class="lead">${c.intro}</p>` : ""}
-      <div class="grid">${c.items.map((x) => `<article class="card ex"><h3>${x.url ? `<a href="${esc(x.url)}">${x.title}</a>` : x.title}</h3><p>${x.text || ""}</p></article>`).join("")}</div>`,
+      <ul class="items">${c.items.map((x) => `<li class="${x.image ? "with-img" : ""}">
+        ${x.image ? (x.url ? `<a class="shot" href="${esc(x.url)}"><img src="${esc(x.image)}" alt="" loading="lazy"></a>` : `<img class="shot" src="${esc(x.image)}" alt="" loading="lazy">`) : ""}
+        <div><h3>${x.url ? `<a href="${esc(x.url)}">${x.title}</a>` : x.title}</h3>
+        <p>${x.text || ""}</p>
+        ${list(x.links).length ? `<p class="links">${x.links.map((l) => `<a href="${esc(l.url)}">${l.label}</a>`).join(" · ")}</p>` : ""}
+        ${x.credit ? `<p class="img-credit">${x.credit}</p>` : ""}</div></li>`).join("")}</ul>`,
 
     call: (c) => `
       <h2>${c.heading || S.call}</h2>
       ${list(c.paragraphs).map((p) => `<p>${p}</p>`).join("")}
-      ${list(c.formats).length ? `<ul class="formats">${c.formats.map((f) => `<li>${f.name}${f.detail ? `<span>${f.detail}</span>` : ""}</li>`).join("")}</ul>` : ""}
+      ${list(c.formats).length ? `<ul class="formats">${c.formats.map((f) => `<li>${f.name}${f.detail ? ` (${f.detail})` : ""}</li>`).join("")}</ul>` : ""}
       ${list(c.facts).length ? `<dl class="kv">${c.facts.map((f) => `<div><dt>${f.k}</dt><dd>${f.v}</dd></div>`).join("")}</dl>` : ""}
       ${list(c.details).length ? `${c.detailsHeading ? `<h3 class="sub">${c.detailsHeading}</h3>` : ""}<ul class="details">${c.details.map((d) => `<li>${d}</li>`).join("")}</ul>` : ""}
       <div class="callbox">
@@ -147,10 +158,24 @@
     if (!label || !R[id] || !W[id]) continue;
     const html = R[id](W[id]);
     if (!html) continue;
-    body += `<section class="band" id="${id}"><div class="wrap">${html}</div></section>`;
+    body += `<section id="${id}">${html}</section>`;
     navHtml += `<a href="#${id}">${label}</a>`;
   }
   main.innerHTML = body;
+
+  /* side panel: key dates, the paper, submit and contact */
+  const side = [];
+  const D = W.dates || {};
+  if (list(D.items).length) side.push(`<div class="box"><h2>Key dates</h2><ul class="kd">${D.items.map((x) => {
+    const d = parseDay(x.date), past = d && d < today;
+    return `<li class="${past ? "past" : ""}"><span>${x.label}</span><strong>${d ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : x.date}</strong></li>`;
+  }).join("")}</ul>${D.timezone ? `<p class="small">All deadlines AoE.</p>` : ""}</div>`);
+  const C = W.call || {};
+  if (C.submitUrl && !isPh(C.submitUrl)) side.push(`<a class="btn main wide" href="${esc(C.submitUrl)}">${C.submitLabel || "Submit"}</a>`);
+  if (W.paper && W.paper.file) side.push(`<a class="btn line wide" href="${esc(W.paper.file)}" download>Download the workshop paper (PDF)</a>`);
+  const K = W.contact || {};
+  if (K.email) side.push(`<div class="box"><h2>Contact</h2><p><a href="mailto:${esc(plain(K.email).replace(/[\[\]]/g, ""))}">${K.email}</a></p></div>`);
+  $("#side").innerHTML = side.join("");
   nav.innerHTML = navHtml;
 
   /* if a photo file is missing, show initials instead of a broken image */

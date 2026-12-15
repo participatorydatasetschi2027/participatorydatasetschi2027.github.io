@@ -36,8 +36,14 @@
 
   /* banner photo and its credit */
   if (W.heroImage) {
-    $(".banner").style.backgroundImage = `linear-gradient(180deg, rgb(20 16 45 / .75), rgb(20 16 45 / .9)), url("${String(W.heroImage).replace(/"/g, "")}")`;
-    $(".banner").classList.add("has-photo");
+        const ban = $(".banner"), bg = document.createElement("div");
+    bg.className = "banner-bg";
+    bg.style.backgroundImage = `url("${String(W.heroImage).replace(/"/g, "")}")`;
+    const blur = Number.isFinite(+W.heroBlur) ? +W.heroBlur : 6;
+    bg.style.filter = `blur(${blur}px) saturate(.75)`;
+    ban.style.setProperty("--shade", Number.isFinite(+W.heroDarkness) ? +W.heroDarkness : 0.72);
+    ban.prepend(bg);
+    ban.classList.add("has-photo");
   }
   if (W.heroCredit) $("#credit").innerHTML = W.heroCredit;
 

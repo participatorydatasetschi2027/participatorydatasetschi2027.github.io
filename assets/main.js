@@ -36,7 +36,7 @@
 
   /* banner photo and its credit */
   if (W.heroImage) {
-    $(".banner").style.backgroundImage = `linear-gradient(180deg, rgb(20 16 45 / .55), rgb(20 16 45 / .78)), url("${String(W.heroImage).replace(/"/g, "")}")`;
+    $(".banner").style.backgroundImage = `linear-gradient(180deg, rgb(20 16 45 / .75), rgb(20 16 45 / .9)), url("${String(W.heroImage).replace(/"/g, "")}")`;
     $(".banner").classList.add("has-photo");
   }
   if (W.heroCredit) $("#credit").innerHTML = W.heroCredit;

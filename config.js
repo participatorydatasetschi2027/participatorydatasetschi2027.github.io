@@ -207,7 +207,7 @@ window.WORKSHOP = {
   organizers: {
     heading: "Organizers",
     people: [
-      { name: "Adriana Alvarado Garcia", affiliation: "Barcelona Supercomputing Center", url: "https://sites.google.com/view/alvarado-adriana/about", photo: "assets/img/organizers/adriana-alvarado-garcia.jpg", bio: "Human-centered AI researcher working at the intersection of AI governance, human–AI interaction and data practices." },
+      { name: "Adriana Alvarado Garcia", affiliation: "Barcelona Supercomputing Center", url: "https://adrianaag.github.io/", photo: "assets/img/organizers/adriana-alvarado-garcia.jpg", bio: "Human-centered AI researcher working at the intersection of AI governance, human–AI interaction and data practices." },
       { name: "Hanlin Li", affiliation: "University of Texas at Austin", url: "https://www.hanlinli.com/", photo: "assets/img/organizers/hanlin-li.jpg", bio: "Assistant professor studying data work by online communities and community-driven data governance." },
       { name: "Silvia Cazacu", affiliation: "Télécom Paris, Institut Polytechnique de Paris", url: "https://viasilvia.github.io/", photo: "assets/img/organizers/silvia-cazacu.jpg", bio: "Postdoctoral researcher on power dynamics in infrastructural decisions about data, using data physicalization and serious games." },
       { name: "Samantha Dalal", affiliation: "Princeton University, CITP", url: "https://www.samantha-dalal.com/", photo: "assets/img/organizers/samantha-dalal.jpg", bio: "Postdoctoral researcher building systems that help communities investigate black-boxed algorithmic systems; co-founder of the Workers Algorithm Observatory." },

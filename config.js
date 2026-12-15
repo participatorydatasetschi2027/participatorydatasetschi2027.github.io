@@ -30,7 +30,8 @@ window.WORKSHOP = {
      2000px wide) by uploading it to assets/img/ and changing the path.
      Keep the credit line if the photo's license asks for attribution. */
   heroImage: "assets/img/banner-digital-nomads.jpg",
-   heroBlur: 2,
+   heroBlur: 3,
+   heroDarkness: 0.55,
   heroCredit: "Image: Yutong Liu &amp; Digit / <a href=\"https://betterimagesofai.org\">Better Images of AI</a> / Digital Nomads Across Time / <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>",
   /* ---------- Workshop paper (proposal) ----------
      Shown as a button at the top and a box in the About section.

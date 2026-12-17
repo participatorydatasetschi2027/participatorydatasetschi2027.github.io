@@ -41,7 +41,6 @@ You most likely have a typo in `config.js`. Open the file's **History** on GitHu
 |---|---|
 | Fill in the workshop day | `dateText`, plus the last item in `dates.items` |
 | Update the workshop paper PDF | Upload the new PDF to the `papers/` folder named exactly `workshop-proposal.pdf` (it replaces the old one) |
-| Add the paper's DOI | `paper.doi: "10.1145/…"`. The paper box then shows the DOI link and an "ACM Digital Library" button. |
 | Add the submission form link | `call.submitUrl: "https://…"` |
 | Set the contact email | `contact.email` |
 | Extend a deadline | Put the old date in `was` and the new one in `date`: `{ label: "Submissions due", date: "2027-01-22", was: "2027-01-15" }`. The old date shows struck through. |
@@ -56,8 +55,10 @@ You most likely have a typo in `config.js`. Open the file's **History** on GitHu
 | Hide a section | Set its line in `sections` to `false`, e.g. `faq: false,` (or empty its list) |
 | Rename a menu item | Change its label in `sections` |
 | Reorder sections | Reorder the lines in `sections` |
-| Change the colours | `theme.primary` (purple: headings, menu bar), `theme.accent` (gold: buttons, highlights), `theme.soft` (side-panel background) |
-| Change the banner photo | Upload a wide photo (2000px+) to `assets/img/`, set `heroImage: "assets/img/your-photo.jpg"`, and update `heroCredit`. The current image is CC BY 4.0 from Better Images of AI, so keep its credit line while you use it. |
+| Change the colours | `theme.primary` (purple: headings, menu bar), `theme.accent` (gold: buttons, highlights), `theme.soft` (banner and key-dates box background) |
+| Change the banner picture | Upload a picture (1600px+ wide) to `assets/img/`, set `heroImage: "assets/img/your-picture.jpg"`, and update `heroCredit`. It shows on the right of the title and fades into the page. The current image is CC BY 4.0 from Better Images of AI, so keep its credit line while you use it. |
+| Show a different part of the banner picture | `heroPosition`, e.g. `"center top"`, `"center 30%"` or `"left center"` |
+| Change the key dates | Edit `dates.items`. They appear in the box beside the call for participation. To also show a full Dates section, set `dates: "Dates"` in `sections`. |
 | Add a picture to an example dataset | Upload it to `assets/img/datasets/`, then set `image: "assets/img/datasets/name.jpg"` and `credit: "…"` on that dataset. Only use images you have permission to use. |
 | Add a link to an example dataset | Add `{ label: "…", url: "https://…" }` to that dataset's `links` |
 | Remove the yellow highlights | Set `highlightPlaceholders: false` once nothing in `[square brackets]` is left |

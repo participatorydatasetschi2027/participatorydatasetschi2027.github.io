@@ -26,18 +26,17 @@ window.WORKSHOP = {
   conferenceUrl: "https://chi2027.acm.org/",
   dateText: "[Workshop day TBA], May 10–14, 2027",
   location: "Pittsburgh, PA, USA",
-  /* Banner photo behind the title. Swap in any wide photo (at least
-     2000px wide) by uploading it to assets/img/ and changing the path.
-     Keep the credit line if the photo's license asks for attribution. */
-  heroImage: "assets/img/banner-digital-nomads.jpg",
-   heroBlur: 3,
-   heroDarkness: 0.55,
-  heroCredit: "Image: Yutong Liu &amp; Digit / <a href=\"https://betterimagesofai.org\">Better Images of AI</a> / Digital Nomads Across Time / <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>",
+  /* Banner picture, shown on the right of the title and fading into the
+     page. Swap in any picture (at least 1600px wide) by uploading it to
+     assets/img/ and changing the path. Keep the credit line if the
+     picture's license asks for attribution. Delete heroImage for no picture. */
+  heroImage: "assets/img/banner-who-is-ai-made-of.jpg",
+  heroPosition: "center 30%",   // which part of the picture to show, e.g. "center top"
+  heroCredit: "Image: Shady Sharify / <a href=\"https://betterimagesofai.org\">Better Images of AI</a> / Who is AI Made Of / <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>",
   /* ---------- Workshop paper (proposal) ----------
-     Shown as a button at the top and a box in the About section.
+     Shown as a download button in the banner.
      To update the PDF: upload a new file to papers/ with the same name.
-     Once you have a DOI, fill in `doi` (e.g. "10.1145/xxxxxxx.xxxxxxx"):
-     the box then also links to the ACM Digital Library version.
+     Once you have a DOI, fill in `doi` (e.g. "10.1145/xxxxxxx.xxxxxxx").
      Set `file` to "" to hide the download. */
   paper: {
     file: "papers/workshop-proposal.pdf",
@@ -47,7 +46,7 @@ window.WORKSHOP = {
   },
 
   primaryButton: { label: "Call for participation", href: "#call" },
-  secondaryButton: { label: "Important dates", href: "#dates" },
+  secondaryButton: { label: "Key dates", href: "#key-dates" },
 
   /* ---------- Colours (any CSS colour) ---------- */
   theme: {
@@ -63,7 +62,7 @@ window.WORKSHOP = {
     examples: false,
     call: "Call for participation",
     speakers: "Speakers",
-    dates: "Dates",
+    dates: false,   // dates now show in a box beside the call for participation; put "Dates" back to also show the full section
     schedule: "Schedule",
     organizers: "Organizers",
     committee: "Program committee",

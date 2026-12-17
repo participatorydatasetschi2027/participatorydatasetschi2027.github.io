@@ -34,16 +34,14 @@
     W.paper && W.paper.file && `<a class="btn ghost" href="${esc(W.paper.file)}" download>↓ ${W.paper.label || "Workshop paper (PDF)"}</a>`
   ].filter(Boolean).join("");
 
-  /* banner photo and its credit */
+  /* banner picture: shown on the right, fading into the page */
   if (W.heroImage) {
-        const ban = $(".banner"), bg = document.createElement("div");
-    bg.className = "banner-bg";
-    bg.style.backgroundImage = `url("${String(W.heroImage).replace(/"/g, "")}")`;
-    const blur = Number.isFinite(+W.heroBlur) ? +W.heroBlur : 6;
-    bg.style.filter = `blur(${blur}px) saturate(.75)`;
-    ban.style.setProperty("--shade", Number.isFinite(+W.heroDarkness) ? +W.heroDarkness : 0.72);
-    ban.prepend(bg);
-    ban.classList.add("has-photo");
+    const ban = $(".banner"), pic = document.createElement("div");
+    pic.className = "banner-pic";
+    pic.style.backgroundImage = `url("${String(W.heroImage).replace(/"/g, "")}")`;
+    if (W.heroPosition) pic.style.backgroundPosition = W.heroPosition;
+    ban.prepend(pic);
+    ban.classList.add("has-pic");
   }
   if (W.heroCredit) $("#credit").innerHTML = W.heroCredit;
 
@@ -69,6 +67,17 @@
   };
 
   /* one renderer per section */
+  /* key dates box, shown beside the call for participation */
+  const datesBox = () => {
+    const D = W.dates || {}, C = W.call || {};
+    if (!list(D.items).length) return "";
+    return `<div class="box" id="key-dates"><h3>Key dates</h3><ul class="kd">${D.items.map((x) => {
+      const d = parseDay(x.date), past = d && d < today, was = parseDay(x.was);
+      const show = (v, p) => p ? p.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : v;
+      return `<li class="${past ? "past" : ""}"><span>${x.label}</span><strong>${x.was ? `<s>${show(x.was, was)}</s> ` : ""}${show(x.date, d)}</strong></li>`;
+    }).join("")}</ul>${D.timezone ? `<p class="small">${D.timezone}</p>` : ""}${C.submitUrl && !isPh(C.submitUrl) ? `<a class="btn main wide" href="${esc(C.submitUrl)}">${C.submitLabel || "Submit"}</a>` : ""}</div>`;
+  };
+
   const R = {
     about: (c) => `
       <h2>${c.heading || S.about}</h2>
@@ -92,6 +101,7 @@
 
     call: (c) => `
       <h2>${c.heading || S.call}</h2>
+      <div class="call-grid"><div class="call-main">
       ${list(c.paragraphs).map((p) => `<p>${p}</p>`).join("")}
       ${list(c.formats).length ? `<ul class="formats">${c.formats.map((f) => `<li>${f.name}${f.detail ? ` (${f.detail})` : ""}</li>`).join("")}</ul>` : ""}
       ${list(c.facts).length ? `<dl class="kv">${c.facts.map((f) => `<div><dt>${f.k}</dt><dd>${f.v}</dd></div>`).join("")}</dl>` : ""}
@@ -102,7 +112,8 @@
           : `<a class="btn main" href="${esc(c.submitUrl)}">${c.submitLabel || "Submit"}</a>`) : ""}
         ${list(c.templates).map((t) => `<a class="btn line" href="${esc(t.url)}">${t.label}</a>`).join("")}
         ${c.note ? `<small>${c.note}</small>` : ""}
-      </div>`,
+      </div></div>
+      ${datesBox() ? `<aside class="call-side">${datesBox()}</aside>` : ""}</div>`,
 
     dates: (c) => list(c.items).length && `
       <h2>${c.heading || S.dates}</h2>
@@ -168,18 +179,6 @@
   }
   main.innerHTML = body;
 
-  /* side panel: key dates, the paper, submit and contact */
-  const side = [];
-  const D = W.dates || {};
-  if (list(D.items).length) side.push(`<div class="box"><h2>Key dates</h2><ul class="kd">${D.items.map((x) => {
-    const d = parseDay(x.date), past = d && d < today;
-    return `<li class="${past ? "past" : ""}"><span>${x.label}</span><strong>${d ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : x.date}</strong></li>`;
-  }).join("")}</ul>${D.timezone ? `<p class="small">All deadlines AoE.</p>` : ""}</div>`);
-  const C = W.call || {};
-  if (C.submitUrl && !isPh(C.submitUrl)) side.push(`<a class="btn main wide" href="${esc(C.submitUrl)}">${C.submitLabel || "Submit"}</a>`);
-  const K = W.contact || {};
-  if (K.email) side.push(`<div class="box"><h2>Contact</h2><p><a href="mailto:${esc(plain(K.email).replace(/[\[\]]/g, ""))}">${K.email}</a></p></div>`);
-  $("#side").innerHTML = side.join("");
   nav.innerHTML = navHtml;
 
   /* if a photo file is missing, show initials instead of a broken image */

@@ -73,7 +73,6 @@
     about: (c) => `
       <h2>${c.heading || S.about}</h2>
       ${list(c.paragraphs).map((p, i) => `<p${i ? "" : ' class="lead"'}>${p}</p>`).join("")}
-      ${paperBox()}
       ${list(c.goals).length ? `${c.goalsHeading ? `<h3 class="sub">${c.goalsHeading}</h3>` : ""}<ul class="goals">${c.goals.map((g) => `<li>${g}</li>`).join("")}</ul>` : ""}`,
 
     topics: (c) => list(c.items).length && `
@@ -178,7 +177,6 @@
   }).join("")}</ul>${D.timezone ? `<p class="small">All deadlines AoE.</p>` : ""}</div>`);
   const C = W.call || {};
   if (C.submitUrl && !isPh(C.submitUrl)) side.push(`<a class="btn main wide" href="${esc(C.submitUrl)}">${C.submitLabel || "Submit"}</a>`);
-  if (W.paper && W.paper.file) side.push(`<a class="btn line wide" href="${esc(W.paper.file)}" download>Download the workshop paper (PDF)</a>`);
   const K = W.contact || {};
   if (K.email) side.push(`<div class="box"><h2>Contact</h2><p><a href="mailto:${esc(plain(K.email).replace(/[\[\]]/g, ""))}">${K.email}</a></p></div>`);
   $("#side").innerHTML = side.join("");

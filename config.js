@@ -146,7 +146,6 @@ window.WORKSHOP = {
     ],
     detailsHeading: "After acceptance",
     details: [
-      "Each submission is reviewed by two members of the organizing team for fit with the workshop.",
       "Accepted submissions are presented as a poster and a lightning talk at the workshop. Authors with accepted posters are prioritized for attendance.",
       "With authors’ permission, accepted submissions are posted on this website ahead of the conference (non-archival).",
       "Can’t travel to Pittsburgh? Authors can present at our online meetup two weeks before the workshop."

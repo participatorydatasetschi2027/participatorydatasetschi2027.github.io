@@ -40,7 +40,7 @@ window.WORKSHOP = {
      the box then also links to the ACM Digital Library version.
      Set `file` to "" to hide the download. */
   paper: {
-    file: "",
+    file: "papers/workshop-proposal.pdf",
     label: "Workshop paper (PDF)",
     doi: "",
     citation: "Adriana Alvarado Garcia, Hanlin Li, Silvia Cazacu, Samantha Dalal, Siobhan Mackenzie Hall, Riya Sinha, and Michael Muller. 2027. Towards Participatory Dataset Development. In <em>Extended Abstracts of the 2027 CHI Conference on Human Factors in Computing Systems (CHI EA ’27)</em>, May 10–14, 2027, Pittsburgh, PA, USA. ACM."

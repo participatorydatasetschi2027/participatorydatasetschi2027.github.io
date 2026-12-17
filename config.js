@@ -67,7 +67,7 @@ window.WORKSHOP = {
     organizers: "Organizers",
     committee: "Program committee",
     papers: "Accepted papers",
-    faq: "FAQ",
+    faq: false,
     related: false,
     contact: "Contact"
   },

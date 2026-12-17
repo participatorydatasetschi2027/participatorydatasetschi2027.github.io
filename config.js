@@ -30,9 +30,9 @@ window.WORKSHOP = {
      page. Swap in any picture (at least 1600px wide) by uploading it to
      assets/img/ and changing the path. Keep the credit line if the
      picture's license asks for attribution. Delete heroImage for no picture. */
-  heroImage: "assets/img/banner-who-is-ai-made-of.jpg",
-  heroPosition: "center 30%",   // which part of the picture to show, e.g. "center top"
-  heroCredit: "Image: Shady Sharify / <a href=\"https://betterimagesofai.org\">Better Images of AI</a> / Who is AI Made Of / <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>",
+  heroImage: "assets/img/banner-connected-people.jpg",
+  heroPosition: "center",   // which part of the picture to show, e.g. "center top"
+  heroCredit: "Image: Jamillah Knowles &amp; Reset.Tech Australia / <a href=\"https://betterimagesofai.org\">Better Images of AI</a> / Detail from Connected People / <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>",
   /* ---------- Workshop paper (proposal) ----------
      Shown as a download button in the banner.
      To update the PDF: upload a new file to papers/ with the same name.

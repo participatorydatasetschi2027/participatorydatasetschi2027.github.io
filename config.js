@@ -255,7 +255,7 @@ window.WORKSHOP = {
   contact: {
     heading: "Contact",
     text: "Questions about the workshop or submissions? Write to the organizers.",
-    email: "[workshop email address]",
+    email: "participatorydatasets.chi2027@gmail.com",
     links: [
       // { label: "Mailing list", url: "https://..." },
       // { label: "Discord", url: "https://..." },

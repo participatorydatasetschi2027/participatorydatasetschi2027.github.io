@@ -154,7 +154,7 @@ window.WORKSHOP = {
       { label: "ACM templates", url: "https://www.acm.org/publications/proceedings-template" }
     ],
     submitLabel: "Submit via the online form",
-    submitUrl: "[link to submission form]",
+    submitUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdkeu_JOWM9iYvVKipSi0u60OR1OjG3Nj-zZu9bKC4WpC63Dw/viewform",
     note: "Questions? See the contact section below."
   },
 
@@ -163,8 +163,8 @@ window.WORKSHOP = {
     heading: "Important dates",
     timezone: "Deadlines are Anywhere on Earth (AoE) and tentative until the CHI workshop schedule is confirmed.",
     items: [
-      { label: "Submissions due",           date: "2027-01-15" },
-      { label: "Notifications sent",        date: "2027-02-25" },
+      { label: "Submissions due",           date: "2027-02-15" },
+      { label: "Notifications sent",        date: "2027-03-01" },
       { label: "Final versions due",        date: "2027-03-15" },
       { label: "Online meetup",             date: "[Date TBA, about two weeks before the workshop]" },
       { label: "Workshop at CHI 2027",      date: "[Workshop day TBA], May 2027" }

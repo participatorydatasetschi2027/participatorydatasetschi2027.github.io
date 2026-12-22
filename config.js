@@ -16,7 +16,7 @@
    ===================================================================== */
 
 window.WORKSHOP = {
-  highlightPlaceholders: true,
+  highlightPlaceholders: false,
 
   /* ---------- Basics ---------- */
   shortName: "Participatory Datasets",          // shown in the nav bar
@@ -24,7 +24,7 @@ window.WORKSHOP = {
   tagline: "Who decides what goes into a dataset? Who gets asked, credited or paid, and who has a say once the data is out in the world? Join us at CHI 2027 to work out what it takes to build datasets <em>with</em> communities, not just <em>from</em> them.",
   conference: "ACM CHI 2027",
   conferenceUrl: "https://chi2027.acm.org/",
-  dateText: "[Workshop day TBA], May 10–14, 2027",
+  dateText: "Workshop day TBA, May 10–14, 2027",
   location: "Pittsburgh, PA, USA",
   /* Banner picture, shown on the right of the title and fading into the
      page. Swap in any picture (at least 1600px wide) by uploading it to
@@ -138,11 +138,11 @@ window.WORKSHOP = {
     ],
     facts: [
       { k: "Length", v: "2–4 pages, excluding references" },
-      { k: "Template", v: "[ACM single-column format]" },
+      { k: "Template", v: "Single-column format. We recommend the <a href=\"https://www.acm.org/publications/proceedings-template\">ACM template</a>." },
       { k: "Review", v: "Two reviewers per submission from the organizing team" },
       { k: "Publication", v: "Non-archival; posted on this website with authors’ permission" },
       { k: "Submission", v: "Online form (link below)" },
-      { k: "Attendance", v: "[At least one author attends in person; remote authors can present at the online meetup]" }
+      { k: "Attendance", v: "At least one author attends in person; remote authors can present at the online meetup" }
     ],
     detailsHeading: "After acceptance",
     details: [
@@ -166,8 +166,8 @@ window.WORKSHOP = {
       { label: "Submissions due",           date: "2027-02-15" },
       { label: "Notifications sent",        date: "2027-03-01" },
       { label: "Final versions due",        date: "2027-03-15" },
-      { label: "Online meetup",             date: "[Date TBA, about two weeks before the workshop]" },
-      { label: "Workshop at CHI 2027",      date: "[Workshop day TBA], May 2027" }
+      { label: "Online meetup",             date: "Date TBA, about two weeks before the workshop" },
+      { label: "Workshop at CHI 2027",      date: "Day TBA, May 2027" }
       // extended deadline example: { label: "Submissions due", date: "2027-01-22", was: "2027-01-15" }
     ]
   },
